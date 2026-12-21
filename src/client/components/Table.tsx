@@ -253,7 +253,7 @@ export function Table({ view, room, sound, shuffle }: Props) {
 
               {view.phase === 'casting' && (
                 <>
-                  {view.myBet && <p className="fine muted">你押了 {view.myBet.map((n) => `#${n + 1}`).join(' ')}</p>}
+                  {view.myBet && <p className="fine muted bet-recap">你押了 {view.myBet.map((n) => `#${n + 1}`).join(' ')}</p>}
                   {!canCast ? (
                     <p>{me?.passed ? '你已 PASS，等待其他人。' : `等待 ${turnName} 行動。`}</p>
                   ) : mode.kind === 'idle' ? (

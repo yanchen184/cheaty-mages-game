@@ -2,6 +2,7 @@ import type { HTMLAttributes } from 'react';
 import { getFighter, getSpell, TYPE_LABEL } from '../../shared/cards';
 import type { SpellView } from '../../shared/view';
 import { CardInfoButton } from './CardDetail';
+import { nameFitStyle } from '../nameFit';
 
 const SEAT_HUES = ['#d9534f', '#3b82c4', '#3aa76d', '#c08a1e'];
 
@@ -124,7 +125,9 @@ export function FighterFace({ defId, ejected }: { defId: string; ejected: boolea
           ¥{f.prize}
         </span>
       </div>
-      <div className="card-name">{f.name}</div>
+      <div className="card-name" style={nameFitStyle(f.name)}>
+        {f.name}
+      </div>
       <div className="card-text">{f.ability || ' '}</div>
       {ejected && <div className="stamp">退場</div>}
     </div>
