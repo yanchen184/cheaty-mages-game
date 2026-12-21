@@ -16,8 +16,8 @@
 
 | 影片 | 長度 | 內容 |
 |---|---|---|
-| [宣傳片](https://ws.yanchen.app/media/cheaty-mages-promo.mp4) | 56 秒 | 正式站真實對局剪輯，片頭片尾卡與字幕 |
-| [驗收片](https://ws.yanchen.app/media/cheaty-mages-acceptance.mp4) | 1 分 56 秒 | 正式站雙視角：大廳登入 → 同桌 → 三場 → 最終排名，第 2 場起 1.5× 快轉 |
+| [宣傳片](https://ws.yanchen.app/media/cheaty-mages-promo.mp4) | 53 秒 | 正式站真實對局剪輯，片頭片尾卡與字幕 |
+| [驗收片](https://ws.yanchen.app/media/cheaty-mages-acceptance.mp4) | 1 分 48 秒 | 正式站雙視角：大廳登入 → 同桌 → 三場 → 最終排名，第 2 場起 1.5× 快轉 |
 
 重錄：
 
@@ -47,6 +47,7 @@
 | `npm run e2e` | 自動 build 並啟動本機 wrangler dev，跑四人完整局、三人窺視／多咒語／裁判目標局、手機寬度二人局、二人鍵盤／觸控局、電腦玩家局、桌邊擺設、牌面詳情、已打出咒語詳情、沉浸式牌桌四種視窗、首頁與每場結算、全員退場結算畫面、動畫與音效偏好 |
 | `E2E_BASE_URL=https://ws.yanchen.app npm run e2e` | 同一組 E2E 打線上站 |
 | `npx vitest run tests/rule-matrix.test.ts tests/selfplay.test.ts` | 規則矩陣、步驟不變量、bot 自對打代理指標；`SELFPLAY_REPORT=<檔案>` 另輸出指標 JSON |
+| `LIVE_ACCOUNTS_FILE=<大廳帳號 JSON> node scripts/live-play.mjs --out <資料夾> [--engines chromium,firefox,webkit]` | 正式站：從 game.yanchen.app 大廳卡片進入，每個引擎打一局線上局（1440 建房、390 加入、加一台電腦）與一局電腦局到最終排名；記 console、失敗請求、白畫面、390 溢出，截圖遮帳號，輸出 `report.json` |
 
 ## 部署
 
@@ -118,9 +119,10 @@
 | 21 | 規則矩陣：規格第 4 節每條規則對到自動測試或列為偏差（D1–D7 附依據） | ✅ | `tests/rule-matrix.test.ts`：R01–R23 各對到測試檔與測試名稱，測試改名或刪除即失敗；偏差 D1–D7 都被矩陣引用 |
 | 22 | 規則不變量：bot 自對打每一步檢查牌數守恆、手牌 ≤ 8、金幣 ≥ 0、5 鬥士 1 裁判、視圖不洩漏他人手牌／押注號碼／未窺視覆蓋牌、同種子可重現 | ✅ | `tests/rule-matrix.test.ts` L1-1～L1-5：2／3／4 人各 30 局；視圖檢查涵蓋 100 張以上他人隱藏牌 |
 | 23 | 自對打遊戲性：局長、強弱、座位與先手公平、押注與咒語多樣性、爆冷率，合格區間與理由見規格第 6 節第 23 項 | ✅ | `tests/selfplay.test.ts` 各 1000 局固定種子：行動數中位 42、最長 76；smart 對隨機 91%（2 人）／81%（1 對 3）；座位勝分皆在 1/n ± 5pp；押 1／2／3 隻 49.9%／35.2%／14.9%；20 種咒語皆出現、熵 0.896；爆冷 31.9%。押注比例由 0% 押 3 隻調為 50／35／15%，理由：原本押 3 隻從未出現 |
-| 24 | UIUX 完整走查：1440 與 390 各走大廳登入 → 開局 → 結算 → 再玩／回大廳，附 /pixel-match 目標圖與對齊截圖 | ✅ | `e2e/walk.e2e.ts` 兩種寬度各走完一局到「同桌再來一局」回準備室，9 個檢查點等動畫結束後量：無橫向溢出、按鈕短邊 ≥ 44px（`.placed-info` 30px 例外，見規格 §6-24）；「回遊戲大廳」連到 game.yanchen.app。目標圖 `target-final-settle-1440.png`／`-390.png`，對齊截圖 `walk-desktop-08-ranking.png`／`walk-mobile-08-ranking.png`；2026-12-09 逐塊量 10 個區塊，1440 與 390 位置差皆 ≤ 4px，差異表見規格 §6-24，只有對局資料不同；三欄對照圖 `docs/images/pixel-match/compare-1440.png`、`compare-390.png`。截圖 `walk-{desktop,mobile}-01…09-*.png`。大廳登入那段由第 25 項在正式站驗 |
+| 24 | UIUX 完整走查：1440 與 390 各走大廳登入 → 開局 → 結算 → 再玩／回大廳，附 /pixel-match 目標圖與對齊截圖 | ✅ | `e2e/walk.e2e.ts` 兩種寬度各走完一局到「同桌再來一局」回準備室，9 個檢查點等動畫結束後量：無橫向溢出、按鈕短邊 ≥ 44px（`.placed-info` 30px 例外，見規格 §6-24）；「回遊戲大廳」連到 game.yanchen.app。目標圖 `target-final-settle-1440.png`／`-390.png`，對齊截圖 `walk-desktop-08-ranking.png`／`walk-mobile-08-ranking.png`；2026-12-09 逐塊量 10 個區塊，1440 與 390 位置差皆 ≤ 4px，差異表見規格 §6-24，只有對局資料不同；三欄對照圖 `docs/images/pixel-match/compare-1440.png`、`compare-390.png`。下注中牌桌 2026-12-21 補目標圖 `target-table-1440.png`／`-390.png` 與對照圖 `pixel-match/compare-table-{1440,390}.webp`：1440 各區塊差 ≤ 6px；390 有 4 處版面差異待尊上決定（見規格 §6-24）。截圖 `walk-{desktop,mobile}-01…09-*.png`。大廳登入那段由第 25 項在正式站驗 |
 | 25 | 正式站往返：game.yanchen.app 兩個既有帳號統一登入、同房對局到結算 | ✅ | 2026-12-08 對 e2d0b58 部署版本實跑 10/10：兩帳號 `/api/lobby/me` 200（issuer 為正式大廳）、無票證 401；同房加一台電腦打完 3 場，兩邊都看到 3 列最終排名，房主有「同桌再來一局」、非房主顯示等待，「回遊戲大廳」指向 https://game.yanchen.app。帳號與截圖不進 repo |
 | 26 | 尊上原始需求逐條驗收：電腦陪玩、手牌上限 8、押注只公開數量、號碼卡在鬥士上方同尺寸、一位鬥士多張咒語、玩家咒語區 | ✅ | `e2e/requirements.e2e.ts` 2026-12-09 對正式站 https://ws.yanchen.app 跑 1 passed（1.1 分）：雙人＋2 電腦打完 3 場，1440 與 390 量號碼卡位置與尺寸，雙方視角核對押注只露數量，狀態封包不含他人押注號碼。截圖 `docs/images/req-01`～`req-10` |
+| 27 | 正式站可玩性：從大廳卡片進入，三引擎各打線上局與電腦局到最終排名 | ✅ | `scripts/live-play.mjs` 2026-12-21 對部署版 b991019（與 main 相同）實跑：chromium、firefox、webkit 各 2 局共 6 局全過，console 錯誤 0、失敗請求 0、無白畫面、390 無溢出。截圖（帳號已遮）`docs/images/live/<引擎>/` |
 
 規則書相關的未確認事項（不影響第 13 項）：英文規則書第 16 頁原文「Move to the next round normally. The overall round count doesn’t increase.」沒逐項寫明「normally」包含哪些步驟（實作照常補牌、換裁判）；日文版未核對；此設定改動前建立的房間保留建立時的選項值。
 
