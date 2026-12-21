@@ -1,0 +1,104 @@
+{
+  "startedAt": "2026-12-21T05:43:45.891Z",
+  "lobby": "https://game.yanchen.app",
+  "game": "https://ws.yanchen.app",
+  "engines": [
+    {
+      "engine": "firefox",
+      "matches": [
+        {
+          "mode": "online",
+          "engine": "firefox",
+          "white": {
+            "homeA": false,
+            "homeB": false,
+            "endA": false,
+            "endB": false
+          },
+          "overflow390": {
+            "home": false,
+            "lobby": false,
+            "ranking": false
+          },
+          "accountShownBoth": true,
+          "humanActions": 16,
+          "rankingRows": {
+            "a": 3,
+            "b": 3
+          },
+          "ok": true,
+          "seconds": 49
+        },
+        {
+          "mode": "computer",
+          "engine": "firefox",
+          "white": {
+            "end": false
+          },
+          "overflow390": {
+            "ranking": false
+          },
+          "humanActions": 8,
+          "rankingRows": 3,
+          "ok": true,
+          "seconds": 46
+        }
+      ],
+      "issues": {
+        "console": [],
+        "pageerror": [],
+        "requestfailed": [],
+        "http": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "matches": [
+        {
+          "mode": "online",
+          "engine": "webkit",
+          "white": {
+            "homeA": false,
+            "homeB": false,
+            "endA": false,
+            "endB": false
+          },
+          "overflow390": {
+            "home": false,
+            "lobby": false,
+            "ranking": false
+          },
+          "accountShownBoth": true,
+          "humanActions": 16,
+          "rankingRows": {
+            "a": 3,
+            "b": 3
+          },
+          "ok": true,
+          "seconds": 48
+        },
+        {
+          "mode": "computer",
+          "engine": "webkit",
+          "white": {
+            "end": false
+          },
+          "overflow390": {
+            "ranking": false
+          },
+          "humanActions": 8,
+          "rankingRows": 3,
+          "ok": true,
+          "seconds": 51
+        }
+      ],
+      "issues": {
+        "console": [],
+        "pageerror": [],
+        "requestfailed": [],
+        "http": []
+      }
+    }
+  ],
+  "finishedAt": "2026-12-21T05:47:02.110Z"
+}

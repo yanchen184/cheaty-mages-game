@@ -1,0 +1,56 @@
+{
+  "startedAt": "2026-12-21T05:41:50.056Z",
+  "lobby": "https://game.yanchen.app",
+  "game": "https://ws.yanchen.app",
+  "engines": [
+    {
+      "engine": "chromium",
+      "matches": [
+        {
+          "mode": "online",
+          "engine": "chromium",
+          "white": {
+            "homeA": false,
+            "homeB": false,
+            "endA": false,
+            "endB": false
+          },
+          "overflow390": {
+            "home": false,
+            "lobby": false,
+            "ranking": false
+          },
+          "accountShownBoth": true,
+          "humanActions": 16,
+          "rankingRows": {
+            "a": 3,
+            "b": 3
+          },
+          "ok": true,
+          "seconds": 38
+        },
+        {
+          "mode": "computer",
+          "engine": "chromium",
+          "white": {
+            "end": false
+          },
+          "overflow390": {
+            "ranking": false
+          },
+          "humanActions": 8,
+          "rankingRows": 3,
+          "ok": true,
+          "seconds": 65
+        }
+      ],
+      "issues": {
+        "console": [],
+        "pageerror": [],
+        "requestfailed": [],
+        "http": []
+      }
+    }
+  ],
+  "finishedAt": "2026-12-21T05:43:32.924Z"
+}
