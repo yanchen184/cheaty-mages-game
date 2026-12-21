@@ -149,12 +149,12 @@ export function coveredBy(l: Locator): Promise<string | null> {
 
 /**
  * 手機第一屏（捲動在頂端）：五欄號碼卡、鬥士卡與魔力列都在底部托盤上方且沒被蓋住，
- * 行動面板與手牌在視窗內。回傳量到的數值供報告註記。
+ * 自己的座位、行動面板與手牌在視窗內。回傳量到的數值供報告註記。
  */
 export async function expectMobileFirstView(page: Page, tag: string): Promise<string> {
   const vh = page.viewportSize()!.height;
   await page.evaluate(() => window.scrollTo(0, 0));
-  const trayTop = (await page.locator('.me-tray').boundingBox())!.y;
+  const trayTop = (await page.locator('.me-area').boundingBox())!.y;
   let lowest = 0;
   for (let i = 0; i < 5; i++) {
     const col = page.getByTestId(`fighter-${i}`);
@@ -165,9 +165,9 @@ export async function expectMobileFirstView(page: Page, tag: string): Promise<st
       expect(await coveredBy(part), `${tag} ${i + 1} 號欄被蓋住`).toBeNull();
     }
   }
-  const bottoms = await page.locator('[data-testid=action], .me-tray .hand-slot:first-child .hand-card').evaluateAll((els) =>
+  const bottoms = await page.locator('.me-area > .seat, [data-testid=action], .me-tray .hand-slot:first-child .hand-card').evaluateAll((els) =>
     els.map((e) => e.getBoundingClientRect().bottom),
   );
-  for (const b of bottoms) expect(b, `${tag} 行動面板與手牌在視窗內`).toBeLessThanOrEqual(vh);
+  for (const b of bottoms) expect(b, `${tag} 自己的座位、行動面板與手牌在視窗內`).toBeLessThanOrEqual(vh);
   return `${tag}：鬥士欄最低 ${Math.round(lowest)}px，托盤上緣 ${Math.round(trayTop)}px`;
 }

@@ -4,6 +4,7 @@ import { HAND_LIMIT, type Peek } from '../../shared/types';
 import type { FighterView, GameView, SeatView, SpellView } from '../../shared/view';
 import { FighterFace, NumberCard, PlacedSpell, seatColor } from './Card';
 import { CardInfoButton } from './CardDetail';
+import { nameFitStyle } from '../nameFit';
 
 type Names = (seat: number) => string;
 
@@ -107,7 +108,9 @@ export function SeatPanel({
         <div className="seat-info">
           <header className="seat-head">
             <span className="seat-name" title={seat.name}>
-              {seat.name}
+              <span className="seat-name-text" style={nameFitStyle(seat.name)}>
+                {seat.name}
+              </span>
               {isMe && <span className="tag me">你</span>}
               {seat.bot && <span className="tag bot">電腦</span>}
             </span>
@@ -199,7 +202,7 @@ export function FighterColumn({
       <p className="mana-line" title="正面咒語魔力合計；覆蓋牌魔力看不到">
         魔力 {visible}
         {hidden > 0 && ` ＋ 覆蓋 ${hidden} 張`}
-        {limit !== undefined && <span className="muted"> ／ 上限 {limit}</span>}
+        {limit !== undefined && <span className="muted"> / <span className="mana-limit-word">上限 </span>{limit}</span>}
       </p>
       {peek && (
         <p className="peek-line" data-testid={`peek-${index}`}>
@@ -223,7 +226,9 @@ export function JudgePanel({ view, names, ...zp }: { view: GameView; names: Name
       <div className="card judge-card">
         <img className="judge-art" src={`/art/judges/${view.judge.defId}.webp`} alt="" width={88} height={124} />
         <span className="judge-label">裁判</span>
-        <strong className="card-name">{j.name}</strong>
+        <strong className="card-name" style={nameFitStyle(j.name)}>
+          {j.name}
+        </strong>
       </div>
       <p className="judge-rule">
         魔力上限 <b data-testid="mana-limit">{view.judge.manaLimit}</b>・超過即{JUDGEMENT_LABEL[j.judgement]}
